@@ -20,16 +20,17 @@ class Node:
 
     def analyze(self):
         print("\nanalyzing node " + self.name)
-        self.get_inputs()
+        # self.get_inputs()
         self.get_buttons()
-        self.get_selects()
-        self.get_hyperlinks()
-        self.get_areas()
-        self.get_dialogs()
-        self.get_iframes()
+        # self.get_selects()
+        # self.get_hyperlinks()
+        # self.get_areas()
+        # self.get_dialogs()
+        # self.get_iframes()
 
     def get_buttons(self):
         self.buttons = self.driver.find_elements(By.TAG_NAME, "button")
+
         if len(self.buttons) > 0:
             print(str(len(self.buttons)) + " buttons found")
 
@@ -68,8 +69,6 @@ class Node:
             except:
                 print("\nnode "  + self.name + "." + str(i) + " iframe element error")
         #TODO support for frame (deprecated)?
-
-
 
     def get_dialogs(self):
         self.dialogs = self.driver.find_elements(By.TAG_NAME, "dialog")

@@ -1,5 +1,8 @@
+import Data
+
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
 
 from time import sleep # TODO remove
 import re
@@ -9,7 +12,7 @@ from node import Node
 
 class WebpageInteractor:
 
-    def __init__(self, link):
+    def __init__(self):
         options = Options()
         options.add_experimental_option("excludeSwitches", ["enable-logging"])
 
@@ -20,21 +23,22 @@ class WebpageInteractor:
         # options.add_argument(["−−incognito"]);
 
         self.driver = webdriver.Chrome(options=options)
-        self.driver.get(link)
+        self.reset()
 
-        sleep(5)  # TODO use webdriver wait command instead
+    def reset(self):
+        self.driver.get(Data.link)
+        sleep(5)
 
 
     def build_page_info(self):
-        print(self.driver.current_url)
+        print("currently on page " + self.driver.current_url)
         self.root = Node(self.driver, "root")
         self.root.analyze()
-        print("\n")
 
     def click_button(self, index):
-        #TODO add support for multiple iframes
+        #TODO add support for iframes, for now only working on root node
 
-        print("trying to click button with index " + str(index) + " on page " + self.driver.current_url)
+        print("\ntrying to click button with index " + str(index) + " on page " + self.driver.current_url)
 
         # button with this index does not exist in current context
         if index >= len(self.root.buttons):
@@ -43,14 +47,11 @@ class WebpageInteractor:
 
         try:
             self.root.buttons[index].click()
-            print("clicked " +  self.root.buttons[index].get_attribute("class") + " " + self.root.buttons[index].get_attribute("id"))
         except Exception as e:
-            try:
-                print(type(e).__name__ + ": " + self.root.buttons[index].get_attribute("class") + " " + self.root.buttons[index].get_attribute("id"))
-            except:
-                print(type(e).__name__)
+            print(type(e).__name__)
             return
         sleep(5)
+        print("now on page " + self.driver.current_url)
         return self.driver.current_url
 
 
