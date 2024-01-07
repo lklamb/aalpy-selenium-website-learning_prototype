@@ -1,13 +1,12 @@
+import Settings
 import Util
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.common.by import By
-
-# from time import sleep
-
 from Node import Node
 from Letter import Letter
 from ElementType import ElementType
+
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.common.by import By
 
 
 class WebpageInteractor:
@@ -36,7 +35,7 @@ class WebpageInteractor:
         urls = ["https://ki-re-ru.github.io/", "https://example.com/", "https://ki-re-ru.github.io/page1.html", "https://ki-re-ru.github.io/page2.html"]
         for url in urls:
             self.driver.get(url)
-            # sleep(5)
+
             buttons = self.driver.find_elements(By.TAG_NAME, "button")
 
             for button_index, button in enumerate(buttons):
@@ -45,50 +44,31 @@ class WebpageInteractor:
                 except:
                     name = None
                 letter = Letter(url, ElementType.BUTTON, button_index, name)
-                if Util.input_alphabet_counter < Util.max_size_input_alphabet:
+                if Util.input_alphabet_counter < Settings.max_size_input_alphabet:
                     Util.input_alphabet[Util.input_alphabet_counter] = letter.get_letter_string()
                     Util.input_alphabet_counter += 1
 
     def reset(self):
-        self.driver.get(Util.link)
-        # sleep(5)
+        self.driver.get(Settings.link)
 
     def get_current_url(self):
         return self.driver.current_url
 
     def build_page_info(self):
-        print("currently on page " + self.driver.current_url)
+        Util.logger.info("currently on page " + self.driver.current_url)
         self.root = Node(self.driver, "root")
         self.root.analyze()
 
     def click_button(self, letter):
         #TODO add support for iframes, for now only working on root node
-
-        print("\ntrying to click button with index " + str(letter.index) + " on page " + letter.url)
+        Util.logger.info("trying to click button with index " + str(letter.index) + " on page " + letter.url)
 
         try:
             buttons = self.driver.find_elements(By.TAG_NAME, "button")
             buttons[letter.index].click()
         except Exception as e:
-            print(type(e).__name__)
+            Util.logger.warning(type(e).__name__)
             return
-        # sleep(5)
-        print("now on page " + self.driver.current_url)
+        Util.logger.info("now on page " + self.driver.current_url)
         return
 
-
-
-
-
-
-
-# wi = WebpageInteractor("https://www.saucedemo.com/")
-"""wi = WebpageInteractor("https://www.saucedemo.com/")
-wi.get_inputs()
-wi.get_buttons()
-wi.get_selects()
-wi.get_hyperlinks()
-wi.get_clickable_areas()
-wi.driver.find_element(By.ID, "user-name").send_keys("standard_user")
-wi.driver.find_element(By.ID, "password").send_keys("secret_sauce")
-wi.driver.find_element(By.ID, "login-button").click()"""

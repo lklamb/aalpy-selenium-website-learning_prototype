@@ -1,3 +1,5 @@
+import Util
+
 from selenium.webdriver.common.by import By
 
 class Node:
@@ -21,7 +23,7 @@ class Node:
         self.url = self.driver.current_url
 
     def analyze(self):
-        print("\nanalyzing node " + self.name)
+        Util.logger.info("\nanalyzing node " + self.name)
         # self.get_inputs()
         self.get_buttons()
         # self.get_selects()
@@ -34,32 +36,32 @@ class Node:
         self.buttons = self.driver.find_elements(By.TAG_NAME, "button")
 
         if len(self.buttons) > 0:
-            print(str(len(self.buttons)) + " buttons found")
+            Util.logger.info(str(len(self.buttons)) + " buttons found")
 
     def get_inputs(self):
         self.inputs = self.driver.find_elements(By.TAG_NAME, "input")
         if len(self.inputs) > 0:
-            print(str(len(self.inputs)) + " inputs found")
+            Util.logger.info(str(len(self.inputs)) + " inputs found")
 
     def get_selects(self):
         self.selects = self.driver.find_elements(By.TAG_NAME, "select")
         if len(self.selects) > 0:
-            print(str(len(self.selects)) + " selects found")
+            Util.logger.info(str(len(self.selects)) + " selects found")
 
     def get_hyperlinks(self):
         self.hyperlinks = self.driver.find_elements(By.TAG_NAME, "a")
         if len(self.hyperlinks) > 0:
-            print(str(len(self.hyperlinks)) + " hyperlinks found")
+            Util.logger.info(str(len(self.hyperlinks)) + " hyperlinks found")
 
     def get_areas(self):
         self.areas = self.driver.find_elements(By.TAG_NAME, "area")
         if len(self.areas) > 0:
-            print(str(len(self.areas)) + " areas found")
+            Util.logger.info(str(len(self.areas)) + " areas found")
 
     def get_iframes(self):
         self.iframes = self.driver.find_elements(By.TAG_NAME, "iframe")
         if len(self.iframes) > 0:
-            print(str(len(self.iframes)) + " iframes found")
+            Util.logger.info(str(len(self.iframes)) + " iframes found")
         i = 0
         for frame_element in self.iframes:
             try:
@@ -69,13 +71,13 @@ class Node:
                 i = i + 1
                 self.driver.switch_to.default_content()
             except:
-                print("\nnode "  + self.name + "." + str(i) + " iframe element error")
+                Util.logger.warning("\nnode "  + self.name + "." + str(i) + " iframe element error")
         #TODO support for frame (deprecated)?
 
     def get_dialogs(self):
         self.dialogs = self.driver.find_elements(By.TAG_NAME, "dialog")
         if len(self.dialogs) > 0:
-            print(str(len(self.dialogs)) + " dialogs found")
+            Util.logger.info(str(len(self.dialogs)) + " dialogs found")
         # TODO support for modal dialogs?
 
     #TODO scripts? templates?

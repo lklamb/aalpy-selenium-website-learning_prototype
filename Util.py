@@ -1,13 +1,15 @@
+import Settings
 from ElementType import ElementType
 from Letter import Letter
+
 import re
+import logging
 
-link = "https://ki-re-ru.github.io/"
-
+# initialize input alphabet
 input_alphabet_counter = 0
-max_size_input_alphabet = 5
-input_alphabet = [None] * max_size_input_alphabet
+input_alphabet = [None] * Settings.max_size_input_alphabet
 
+logger = None
 
 def convert_letter_string_to_letter_object(string):
     tokens = re.split("_", string)
@@ -20,3 +22,12 @@ def convert_letter_string_to_letter_object(string):
 
     letter_object = Letter(tokens[0], element_type, int(tokens[2]), tokens[3])
     return letter_object
+
+def init_logging(level):
+    global logger
+    logger = logging.getLogger("logger")
+    logger.setLevel(level)
+
+    console_handler = logging.StreamHandler()
+    console_handler.setLevel(level)
+    logger.addHandler(console_handler)
