@@ -18,7 +18,7 @@ def main():
     eq_oracle = StatePrefixEqOracle(Util.input_alphabet, sul, walks_per_state=10, walk_len=10) #TODO check settings
 
     # run the learning algorithm
-    learned_model = run_Lstar(Util.input_alphabet, sul, eq_oracle, automaton_type='mealy', cache_and_non_det_check=True, print_level=3)
+    learned_model = run_Lstar(Util.input_alphabet, sul, eq_oracle, automaton_type='mealy', cache_and_non_det_check=True, print_level=2)
 
     # close chrome
     sul.cleanup()

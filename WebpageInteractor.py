@@ -65,7 +65,8 @@ class WebpageInteractor:
 
         try:
             buttons = self.driver.find_elements(By.TAG_NAME, "button")
-            buttons[letter.index].click()
+            if buttons[letter.index].is_enabled:
+                buttons[letter.index].click()
         except Exception as e:
             Util.logger.warning(type(e).__name__)
             return
