@@ -1,4 +1,4 @@
-import Data
+import Util
 from WebpageInteractor import WebpageInteractor
 from selenium.webdriver.chrome.options import Options
 from selenium import webdriver

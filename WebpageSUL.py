@@ -1,8 +1,7 @@
+import Util
+from ElementType import ElementType
 from WebpageInteractor import WebpageInteractor
-
 from aalpy.base import SUL
-import re
-
 
 
 class WebpageSUL(SUL):
@@ -18,13 +17,28 @@ class WebpageSUL(SUL):
     def post(self):
         self.wi.reset()
         print("\nPOST\n----------------")
-        # self.wi.driver.quit()
 
-    def step(self, letter):
-        if letter is not None:
-            print("\nSTEP")
-            self.wi.build_page_info()
+    def step(self, letter_string):
+        print("\nSTEP")
 
-            if re.search("button", letter) is not None:
-                index = int(re.split("_", letter)[1])
-                return self.wi.click_button(index)
+        if letter_string is None:
+            print("this is an empty input letter, input alphabet array has not been filled completely")
+            return self.wi.get_current_url()
+
+        # self.wi.build_page_info() this is old, needed?
+
+        letter = Util.convert_letter_string_to_letter_object(letter_string)
+
+        if letter.url != self.wi.get_current_url():
+            print("element to interact with is on page " + letter.url + ", currently on page " + self.wi.get_current_url())
+            return self.wi.get_current_url()
+
+        if letter.type is ElementType.BUTTON:
+            self.wi.click_button(letter)
+            return self.wi.get_current_url()
+
+        return self.wi.get_current_url()
+
+    def cleanup(self):
+        self.wi.driver.quit()
+

@@ -1,18 +1,21 @@
-import Data
-
+import Util
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 
-from time import sleep # TODO remove
-import re
+# from time import sleep
 
-from node import Node
+from Node import Node
+from Letter import Letter
+from ElementType import ElementType
 
 
 class WebpageInteractor:
 
     def __init__(self):
+
+        self.root = None
+
         options = Options()
         options.add_experimental_option("excludeSwitches", ["enable-logging"])
 
@@ -23,36 +26,56 @@ class WebpageInteractor:
         # options.add_argument(["−−incognito"]);
 
         self.driver = webdriver.Chrome(options=options)
+        self.driver.implicitly_wait(5)
+
+        self.set_hardcoded_input_alphabet()
+
         self.reset()
 
-    def reset(self):
-        self.driver.get(Data.link)
-        sleep(5)
+    def set_hardcoded_input_alphabet(self):
+        urls = ["https://ki-re-ru.github.io/", "https://example.com/", "https://ki-re-ru.github.io/page1.html", "https://ki-re-ru.github.io/page2.html"]
+        for url in urls:
+            self.driver.get(url)
+            # sleep(5)
+            buttons = self.driver.find_elements(By.TAG_NAME, "button")
 
+            for button_index, button in enumerate(buttons):
+                try:
+                    name = button.accessible_name
+                except:
+                    name = None
+                letter = Letter(url, ElementType.BUTTON, button_index, name)
+                if Util.input_alphabet_counter < Util.max_size_input_alphabet:
+                    Util.input_alphabet[Util.input_alphabet_counter] = letter.get_letter_string()
+                    Util.input_alphabet_counter += 1
+
+    def reset(self):
+        self.driver.get(Util.link)
+        # sleep(5)
+
+    def get_current_url(self):
+        return self.driver.current_url
 
     def build_page_info(self):
         print("currently on page " + self.driver.current_url)
         self.root = Node(self.driver, "root")
         self.root.analyze()
 
-    def click_button(self, index):
+    def click_button(self, letter):
         #TODO add support for iframes, for now only working on root node
 
-        print("\ntrying to click button with index " + str(index) + " on page " + self.driver.current_url)
-
-        # button with this index does not exist in current context
-        if index >= len(self.root.buttons):
-            print("button not found")
-            return
+        print("\ntrying to click button with index " + str(letter.index) + " on page " + letter.url)
 
         try:
-            self.root.buttons[index].click()
+            buttons = self.driver.find_elements(By.TAG_NAME, "button")
+            buttons[letter.index].click()
         except Exception as e:
             print(type(e).__name__)
             return
-        sleep(5)
+        # sleep(5)
         print("now on page " + self.driver.current_url)
-        return self.driver.current_url
+        return
+
 
 
 

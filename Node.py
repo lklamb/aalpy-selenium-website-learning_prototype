@@ -18,6 +18,8 @@ class Node:
         self.dialogs = []
         self.iframes = []
 
+        self.url = self.driver.current_url
+
     def analyze(self):
         print("\nanalyzing node " + self.name)
         # self.get_inputs()
