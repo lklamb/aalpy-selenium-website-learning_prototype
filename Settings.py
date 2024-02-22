@@ -1,7 +1,11 @@
 import logging
 
-link = "https://ki-re-ru.github.io/"
+# this is the initial page to use
+link = "https://ki-re-ru.github.io/CarAlarmSystem_Demo/"
 
-max_size_input_alphabet = 10
+# use specific html sites here!
+urls = ["https://ki-re-ru.github.io/CarAlarmSystem_Demo/index.html", "https://ki-re-ru.github.io/CarAlarmSystem_Demo/armed.html", "https://ki-re-ru.github.io/CarAlarmSystem_Demo/alarm.html"]
 
-logging_level = logging.WARNING # DEBUG < INFO < WARNING < ERROR < CRITICAL
+# max_size_input_alphabet = 10
+
+logging_level = logging.INFO # DEBUG < INFO < WARNING < ERROR < CRITICAL

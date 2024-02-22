@@ -6,13 +6,15 @@ import re
 import logging
 
 # initialize input alphabet
-input_alphabet_counter = 0
-input_alphabet = [None] * Settings.max_size_input_alphabet
+# input_alphabet_counter = 0
+input_alphabet = []  # * Settings.max_size_input_alphabet
 
 logger = None
 
+delimiter_for_letter = ";"
+
 def convert_letter_string_to_letter_object(string):
-    tokens = re.split("_", string)
+    tokens = re.split(";", string)
     if tokens[1] == "BUTTON":
         element_type = ElementType.BUTTON
     elif tokens[1] == "LINK":
@@ -22,6 +24,7 @@ def convert_letter_string_to_letter_object(string):
 
     letter_object = Letter(tokens[0], element_type, int(tokens[2]), tokens[3])
     return letter_object
+
 
 def init_logging(level):
     global logger

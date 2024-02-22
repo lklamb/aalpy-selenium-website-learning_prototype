@@ -11,9 +11,11 @@ class WebpageSUL(SUL):
         Util.logger.info("\nINIT\n----------------")
         super().__init__()
         self.wi = WebpageInteractor()
+        self.walk_counter = 0
 
     def pre(self):
-        Util.logger.info("PRE")
+        Util.logger.info("PRE walk " + str(self.walk_counter))
+        self.walk_counter += 1
 
     def post(self):
         Util.logger.info("\nPOST\n----------------")
