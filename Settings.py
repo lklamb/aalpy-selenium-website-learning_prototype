@@ -8,4 +8,4 @@ urls = ["https://ki-re-ru.github.io/CarAlarmSystem_Demo/index.html", "https://ki
 
 # max_size_input_alphabet = 10
 
-logging_level = logging.INFO # DEBUG < INFO < WARNING < ERROR < CRITICAL
+logging_level = logging.WARNING # DEBUG < INFO < WARNING < ERROR < CRITICAL

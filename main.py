@@ -15,7 +15,7 @@ def main():
     sul = WebpageSUL()
 
     # define a equivalence oracle
-    eq_oracle = StatePrefixEqOracle(Util.input_alphabet, sul, walks_per_state=50, walk_len=50)  # TODO check settings
+    eq_oracle = StatePrefixEqOracle(Util.input_alphabet, sul, walks_per_state=100, walk_len=20)  # TODO check settings
 
     # run the learning algorithm
     learned_model = run_Lstar(Util.input_alphabet, sul, eq_oracle, automaton_type='mealy', cache_and_non_det_check=True, print_level=2)
