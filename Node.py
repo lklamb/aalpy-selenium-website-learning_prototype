@@ -2,6 +2,8 @@ import Util
 
 from selenium.webdriver.common.by import By
 
+
+# currently not used, placeholder to be used for recursive iframe support
 class Node:
 
     def __init__(self, driver, name):
@@ -72,12 +74,13 @@ class Node:
                 self.driver.switch_to.default_content()
             except:
                 Util.logger.warning("\nnode "  + self.name + "." + str(i) + " iframe element error")
-        #TODO support for frame (deprecated)?
+        #TODO add support for frame (deprecated)?
 
     def get_dialogs(self):
         self.dialogs = self.driver.find_elements(By.TAG_NAME, "dialog")
         if len(self.dialogs) > 0:
             Util.logger.info(str(len(self.dialogs)) + " dialogs found")
-        # TODO support for modal dialogs?
+        # TODO add support for modal dialogs?
 
-    #TODO scripts? templates?
+    # TODO add support for scripts?
+    # TODO add support for templates?

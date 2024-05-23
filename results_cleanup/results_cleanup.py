@@ -2,7 +2,7 @@ def main():
 
     # replace
     with open("../LearnedModel.dot", "rt") as file:
-        with open("LearnedModel_clean.dot", "x") as clean:
+        with open("LearnedModel_clean.dot", "w") as clean:
             for line in file:
                 new_line = line
                 new_line = new_line.replace("https://ki-re-ru.github.io/CarAlarmSystem_Demo/index.html;BUTTON;0;Open front right door",
@@ -53,7 +53,7 @@ def main():
 
     # remove self loops
     with open("LearnedModel_clean.dot", "rt") as file:
-        with open("LearnedModel_clean_no-selfloops.dot", "x") as clean_no_selfloops:
+        with open("LearnedModel_clean_no-selfloops.dot", "w") as clean_no_selfloops:
             for line in file:
                 tokens = line.split(" ")
                 if len(tokens) > 3:
